@@ -215,7 +215,46 @@ details p{margin-bottom:22px}
 
 /* how buying works */
 .steps{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:22px;counter-reset:s}
-@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* the 14-day challenge */
+.challenge{background:var(--green);border-top:var(--line);border-bottom:var(--line);position:relative;overflow:hidden}
+.challenge .grid{display:grid;gap:40px;align-items:start}
+@media (min-width:980px){.challenge .grid{grid-template-columns:1fr 1fr;gap:70px}}
+.stamp{display:inline-block;margin:0 0 22px;padding:10px 22px;border:var(--line);border-radius:999px;background:var(--yellow);font:400 1rem/1 var(--head);text-transform:uppercase;letter-spacing:.04em;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
+.zero{display:flex;align-items:baseline;gap:14px;margin:6px 0 18px;font:400 clamp(3.4rem,9vw,6rem)/.9 var(--head)}
+.zero s{font:700 clamp(1.2rem,2.6vw,1.6rem)/1 var(--body);opacity:.8}
+.zero small{font:800 .95rem/1.3 var(--body);text-transform:uppercase;letter-spacing:.04em;max-width:9em}
+.howto{list-style:none;padding:0;margin:0;counter-reset:c;display:grid;gap:14px}
+.howto li{counter-increment:c;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;padding:18px 20px 18px 16px;border:var(--line);border-radius:20px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.howto li::before{content:counter(c);display:grid;place-items:center;width:54px;height:54px;border:var(--line);border-radius:50%;background:var(--yellow);font:400 1.4rem/1 var(--head)}
+.howto li:nth-child(2)::before{background:var(--sky)}.howto li:nth-child(3)::before{background:var(--coral);color:#fff}.howto li:nth-child(4)::before{background:var(--orange)}
+.howto b{display:block;font:400 1.1rem/1.15 var(--head);text-transform:uppercase;margin-bottom:4px}
+.howto span{display:block;font-weight:600}
+.small{font-size:.95rem;font-weight:600;margin-top:22px;max-width:60ch}
+.freeline{margin:0;font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.freeline::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--ink)}
+.freeline a{text-underline-offset:4px;text-decoration-thickness:2px}
+.hero .freeline{margin:-8px 0 0;max-width:30em;font-size:1rem;align-items:flex-start}
+.hero .freeline::before{margin-top:6px}
+.bundle .freeline::before{border-color:var(--yellow)}
+
+/* before-checkout pop-up */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(21,15,58,.72)}
+.modal .card{width:100%;max-width:540px;max-height:calc(100vh - 32px);overflow:auto;padding:clamp(22px,4vw,34px);background:var(--paper);box-shadow:10px 10px 0 var(--coral)}
+.modal h3{font-size:clamp(1.5rem,3.6vw,2rem);margin-bottom:12px}
+.modal p{font-weight:600}
+.tick{display:flex;gap:14px;align-items:flex-start;margin:18px 0;padding:16px 18px;border:var(--line);border-radius:16px;background:var(--yellow);cursor:pointer;font-weight:800}
+.tick input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--ink);cursor:pointer}
+.tick small{display:block;font-weight:600;margin-top:4px}
+.modal label.lab{display:block;font-weight:800;margin:0 0 6px}
+.modal input[type=email]{width:100%;min-height:52px;padding:12px 16px;border:var(--line);border-radius:14px;background:#fff;color:var(--ink);font:600 1.05rem var(--body)}
+.modal .hint{display:block;font-size:.9rem;font-weight:600;margin-top:6px}
+.modal .msg{min-height:1.4em;font-weight:800;color:#b3261e;margin:10px 0 0}
+.modal .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}
+.modal .plain{background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px;color:inherit}
+body.lock{overflow:hidden}
 .steps li{counter-increment:s;padding:22px 24px;border:var(--line);border-radius:20px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);font-weight:600}
 .steps b{display:block;font:400 1.1rem/1.15 var(--head);text-transform:uppercase;margin-bottom:6px}
 .steps b::before{content:counter(s) ". "}
@@ -270,6 +309,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     <nav aria-label="Main">
       <a class="n" href="#method">The method</a>
       <a class="n" href="#night">One night</a>
+      <a class="n" href="#challenge" data-chal>Free in 14 days</a>
       <a class="n" href="#faq">Questions</a>
       <a class="btn" href="#books">The books</a>
     </nav>
@@ -287,6 +327,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         <h1>Speak a new language</h1>
         <div class="pill">in 1,000 words</div>
         <p class="lead" id="heroLead">One chapter a night. About 30 minutes. About 12 new words, and you use them to speak that same night.</p>
+        <p class="freeline" data-chal><span>Finish 14 nights in 14 days and we refund you in full. <a href="#challenge" data-t="cta:challenge">How it works</a></span></p>
         <div class="go">
           <a class="btn" data-t="cta:hero" href="#books">Choose your language</a>
           <a class="plain" data-t="cta:method" href="#method">How the method works</a>
@@ -381,6 +422,28 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     </div>
   </section>
 
+  <section class="band challenge" id="challenge" data-chal>
+    <div class="wrap grid">
+      <div>
+        <span class="stamp">The 14-day challenge</span>
+        <h2>Finish it in 14 days and the book is free</h2>
+        <div class="zero" aria-label="You pay nothing if you finish"><span>&pound;0</span><small>if you do 14 nights in 14 days</small></div>
+        <p class="lead">We are that sure the method works. Do the first 14 chapters in 14 days, show us, tell us what you think, and we give you every penny back. You keep the book.</p>
+        <p>Why? Because most language books get opened once. We want people who actually start. If you get to night 14 you can already order food, ask for directions and talk about your family, and you will not want to stop.</p>
+        <p style="margin-top:26px"><a class="btn" data-t="cta:challenge" href="#books">Pick a book and tick &ldquo;I&rsquo;m in&rdquo;</a></p>
+      </div>
+      <div>
+        <ol class="howto">
+          <li><div><b>Tick &ldquo;I&rsquo;m in&rdquo; before you pay</b><span>When you tap buy, a box asks if you want the challenge. Tick it and give the same email you use at checkout.</span></div></li>
+          <li><div><b>Do 14 chapters in 14 days</b><span>One a night, in order, out loud. Day 1 is the day you buy. Miss a night? Catch up, as long as all 14 are done by day 14.</span></div></li>
+          <li><div><b>Send us the photos</b><span>A photo of the finished exercises in each of the 14 chapters, in your own handwriting. Email them to us by day 17.</span></div></li>
+          <li><div><b>A 5 to 10 minute video call</b><span>Tell us what was good, what was bad and what you would change. Then we refund the full price you paid.</span></div></li>
+        </ol>
+        <p class="small">One refund per person. The refund goes back through Payhip to the card you paid with, within 7 days of the call. We check the photos are of your own finished exercises, and we can say no if they are not. <a href="terms.html#challenge">Full rules</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band fit" id="fit">
     <div class="wrap">
       <h2>Is it for you?</h2>
@@ -425,6 +488,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
 
       <ol class="steps" aria-label="How buying works">
         <li><b>Pick your book</b>Tap buy on one language, or take all six.</li>
+        <li data-chal><b>Tick &ldquo;I&rsquo;m in&rdquo;</b>A box pops up. Tick it to join the 14-day challenge and get a full refund if you finish. Or skip it.</li>
         <li><b>Pay on Payhip</b>The checkout is run by Payhip, which handles the payment. We never see your card details.</li>
         <li><b>Download straight away</b>You get the PDF on screen and by email as soon as the payment goes through.</li>
       </ol>
@@ -457,7 +521,9 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         <details><summary>How do I get the book after I pay?</summary><p>The download appears on screen as soon as you pay, and the same link is emailed to you. If the email does not turn up, check your junk folder first.</p></details>
         <details><summary>Is there audio?</summary><p>No. Each word has a SAY IT column written in plain English letters, so you can say it without audio.</p></details>
         <details><summary>How far will 1,000 words get me?</summary><p>Far enough to hold everyday conversations: introducing yourself, family, food, plans, how you feel. It is the foundation. Step two is using it with real people, and the books are built to get you to that point.</p></details>
-        <details><summary>Can I get a refund?</summary><p>You get the file straight away, so we don&rsquo;t refund a change of mind. If your file is faulty or will not open, get in touch and we will fix it or refund you. The books are for your own use, so please don&rsquo;t share the file.</p></details>
+        <details data-chal><summary>How does the 14-day challenge work?</summary><p>Tick &ldquo;I&rsquo;m in&rdquo; when you buy. Do chapters 1 to 14 in the 14 days after you buy, email us a photo of each chapter&rsquo;s finished exercises by day 17, then have a 5 to 10 minute video call with us about the book. After the call we refund the full price through Payhip, and you keep the book. One refund per person.</p></details>
+        <details data-chal><summary>What if I forgot to tick the box?</summary><p>Email us on the day you buy, from the same email you used at checkout, and we will add you. We can&rsquo;t add anyone after day 1, because the 14 days start when you buy.</p></details>
+        <details><summary>Can I get a refund?</summary><p>Yes, by finishing the 14-day challenge, if you ticked it when you bought. Otherwise, you get the file straight away, so we don&rsquo;t refund a change of mind. If your file is faulty or will not open, get in touch and we will fix it or refund you. The books are for your own use, so please don&rsquo;t share the file.</p></details>
       </div>
     </div>
   </section>
@@ -486,6 +552,24 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
 
 <div class="stick" id="stick"><a class="btn" href="#books">Choose your language</a></div>
 
+<div class="modal" id="join" hidden role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <form class="card" id="joinForm" novalidate>
+    <h3 id="joinTitle">Want it for free?</h3>
+    <p>Finish 14 chapters in 14 days, send us the photos and do a short video call, and we refund the full price. <a href="#challenge" id="joinMore">The rules</a>.</p>
+    <label class="tick"><input type="checkbox" id="joinTick"><span>Yes, I&rsquo;m in the 14-day challenge<small>Buying: <span id="joinWhat"></span></small></span></label>
+    <div id="joinEmailWrap" hidden>
+      <label class="lab" for="joinEmail">The email you will use at checkout</label>
+      <input id="joinEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <span class="hint">We match this to your Payhip order, so it must be the same one.</span>
+    </div>
+    <p class="msg" id="joinMsg" role="alert"></p>
+    <div class="go">
+      <button class="btn" type="submit" id="joinGo">Continue to checkout</button>
+      <button class="plain" type="button" id="joinSkip">No thanks, just buy</button>
+    </div>
+  </form>
+</div>
+
 <script>
 (function(){
   /* ============ SETTINGS ============ */
@@ -497,6 +581,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   var ENDS = '';              // e.g. 2026-11-30T23:30. The sale turns itself off after this.
   var STRIP = '';             // custom strip text. empty = written from the settings above
   var FULL = 35, BUNDLE_FULL = 99;
+  var CHALLENGE = true;       // the 14-day challenge. false hides it everywhere and buy buttons go straight to Payhip.
   var BUNDLE_LINK = '';       // Payhip link for the six-book set
   var BOOKS = [
     {name:'Spanish',            img:'spanish',         chapters:82, link:''},
@@ -533,8 +618,11 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     var e=endTime(); if(e) t+=' Ends '+new Date(e).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'.';
     return t;
   }
-  function buyHTML(link,label,tag){
-    return link ? '<a class="btn" rel="noopener" data-t="buy:'+tag+'" href="'+esc(link)+'">'+label+'</a>' : '<span class="btn off">On sale very soon</span>';
+  function buyHTML(link,label,tag,name){
+    return link ? '<a class="btn" rel="noopener" data-t="buy:'+tag+'" data-buy="'+tag+'" data-name="'+esc(name)+'" href="'+esc(link)+'">'+label+'</a>' : '<span class="btn off">On sale very soon</span>';
+  }
+  function freeHTML(){
+    return CHALLENGE ? '<p class="freeline" data-chal>Free if you finish the 14-day challenge</p>' : '';
   }
   function render(){
     var st=saleOn()?stripText():'';
@@ -545,13 +633,14 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         '<h3>'+b.name+'</h3>'+
         '<p>'+b.chapters+' chapters, one a night</p>'+
         '<div class="price">'+priceHTML(FULL,DISCOUNT)+'</div>'+
-        codeHTML(DISCOUNT)+
-        buyHTML(b.link,'Buy the '+b.name.replace(/ \(.+\)/,'')+' book',b.img)+
+        codeHTML(DISCOUNT)+freeHTML()+
+        buyHTML(b.link,'Buy the '+b.name.replace(/ \(.+\)/,'')+' book',b.img,'the '+b.name+' book')+
       '</article>';
     }).join('');
     $('#bundlePrice').innerHTML = priceHTML(BUNDLE_FULL,BUNDLE_DISCOUNT);
-    $('#bundleBtn').innerHTML = codeHTML(BUNDLE_DISCOUNT)+buyHTML(BUNDLE_LINK,'Buy all six','bundle');
+    $('#bundleBtn').innerHTML = codeHTML(BUNDLE_DISCOUNT)+(CHALLENGE?'<p class="freeline" data-chal style="margin:0 0 14px">Free if you finish the 14-day challenge</p>':'')+buyHTML(BUNDLE_LINK,'Buy all six','bundle','all six books');
     $('#sixFull').textContent = gbp(FULL*BOOKS.length);
+    [].forEach.call(document.querySelectorAll('[data-chal]'),function(el){el.hidden=!CHALLENGE});
   }
   function okUrl(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)}
   function extras(x){
@@ -595,6 +684,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     if(+shop.price>0) FULL=+shop.price;
     if(+shop.bundlePrice>0) BUNDLE_FULL=+shop.bundlePrice;
     if(typeof shop.bundleLink==='string') BUNDLE_LINK=shop.bundleLink;
+    if(typeof shop.challenge==='boolean') CHALLENGE=shop.challenge;
     if(shop.links) BOOKS.forEach(function(b){ var l=shop.links[b.img]; if(typeof l==='string') b.link=okUrl(l)?l:''; });
     if(!okUrl(BUNDLE_LINK)) BUNDLE_LINK='';
     var c=s.content||{};
@@ -618,6 +708,46 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   if(location.hostname==='learntospeak.courses'||location.hostname==='www.learntospeak.courses') track('view','/');
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-t]'); if(a) track('click',a.getAttribute('data-t'));
+  });
+
+  /* ---- the 14-day challenge: ask before checkout, save the email, then go to Payhip ---- */
+  var join=$('#join'), joinTick=$('#joinTick'), joinEmail=$('#joinEmail'), joinMsg=$('#joinMsg'), joinGo=$('#joinGo');
+  var pending=null, lastFocus=null;
+  function openJoin(link,tag,name){
+    pending={link:link,tag:tag}; lastFocus=document.activeElement;
+    $('#joinWhat').textContent=name;
+    joinTick.checked=false; $('#joinEmailWrap').hidden=true; joinEmail.value=''; joinMsg.textContent=''; joinGo.disabled=false; joinGo.textContent='Continue to checkout';
+    join.hidden=false; document.body.classList.add('lock'); joinTick.focus();
+  }
+  function closeJoin(){ join.hidden=true; document.body.classList.remove('lock'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); pending=null }
+  function goPay(){ var l=pending&&pending.link; closeJoin(); if(l) location.href=l }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-buy]');
+    if(!a||!CHALLENGE) return;
+    e.preventDefault(); openJoin(a.href,a.getAttribute('data-buy'),a.getAttribute('data-name'));
+  });
+  joinTick.addEventListener('change',function(){ $('#joinEmailWrap').hidden=!joinTick.checked; joinMsg.textContent=''; if(joinTick.checked) joinEmail.focus() });
+  $('#joinSkip').addEventListener('click',function(){ track('click','challenge:skip'); goPay() });
+  $('#joinMore').addEventListener('click',function(){ closeJoin() });
+  join.addEventListener('click',function(e){ if(e.target===join) closeJoin() });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!join.hidden) closeJoin() });
+  $('#joinForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!pending) return;
+    if(!joinTick.checked){ track('click','challenge:skip'); goPay(); return }
+    var em=joinEmail.value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ joinMsg.textContent='Type the full email you will use at checkout.'; joinEmail.focus(); return }
+    joinGo.disabled=true; joinGo.textContent='Saving...'; joinMsg.textContent='';
+    api('stack_challenge',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({email:em,product:pending.tag})})
+      .then(function(r){
+        if(!r.ok) throw new Error('save');
+        try{localStorage.setItem('stack_challenge',JSON.stringify({email:em,product:pending.tag,at:new Date().toISOString()}))}catch(x){}
+        track('click','challenge:join:'+pending.tag); goPay();
+      })
+      .catch(function(){
+        joinGo.disabled=false; joinGo.textContent='Continue to checkout';
+        joinMsg.textContent='Could not save that just now. Try again, or buy and email us today from the same address to be added.';
+      });
   });
 
   /* hero greeting cycles through the six books' hellos */

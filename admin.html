@@ -134,6 +134,17 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .preview p{margin:0 0 6px;max-width:none}
 .preview p:last-child{margin:0}
 .rev{border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+
+/* challenge list */
+.pip{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--coral);color:#150f3a;font:800 .75rem var(--body);margin-left:8px}
+.tabs button[aria-selected=true] .pip{background:#150f3a;color:var(--yellow)}
+.day{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:.82rem;background:var(--raise);white-space:nowrap}
+.day.ok{background:var(--green);color:#150f3a}.day.warn{background:var(--yellow);color:#150f3a}.day.late{background:var(--coral);color:#150f3a}.day.off{color:var(--dim)}
+td small{display:block;color:var(--dim);font-weight:600;font-size:.82rem}
+td select,td input[type=text]{min-height:38px;padding:6px 10px;font-size:.9rem;min-width:130px}
+td .mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+td .mail a{font-weight:700;overflow-wrap:anywhere}
+.row-act{display:flex;gap:6px;flex-wrap:wrap}
 .rev .field:last-of-type{margin-bottom:10px}
 </style>
 </head>
@@ -160,6 +171,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
       <button role="tab" aria-selected="false" data-tab="words">Words on the site</button>
       <button role="tab" aria-selected="false" data-tab="extras">Reviews, sample, contact</button>
       <button role="tab" aria-selected="false" data-tab="seo">Google and sharing</button>
+      <button role="tab" aria-selected="false" data-tab="challenge">14-day challenge <span class="pip" id="chalPip" hidden></span></button>
       <button role="tab" aria-selected="false" data-tab="sales">Sales</button>
       <button role="tab" aria-selected="false" data-tab="team" id="teamTab" hidden>Team logins</button>
     </div>
@@ -297,6 +309,38 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
       </div>
     </section>
 
+    <!-- CHALLENGE -->
+    <section id="tab-challenge" hidden>
+      <div class="head">
+        <div><h2>14-day challenge</h2><p class="dim">Everyone who ticked &ldquo;I&rsquo;m in&rdquo; before paying. Day 1 is the day they joined. Photos are due by day 17.</p></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <label for="chalFilter" style="margin:0">Show</label>
+          <select id="chalFilter" style="width:auto"><option value="active" selected>Still going</option><option value="action">Needs me</option><option value="done">Finished</option><option value="all">Everyone</option></select>
+          <button class="ghost small" id="chalRefresh" type="button">Refresh</button>
+          <button class="ghost small" id="chalCsv" type="button">Download CSV</button>
+        </div>
+      </div>
+      <div class="panel">
+        <label class="switch"><input type="checkbox" id="chalOn"> <span>Challenge is on</span></label>
+        <span class="hint" style="margin-bottom:14px">On: the site shows the challenge section, the &ldquo;free if you finish&rdquo; lines and the tick box before checkout. Off: all of that is hidden and buy buttons go straight to Payhip. People already on the list keep their place.</span>
+        <div class="savebar"><button id="saveChal" type="button">Save</button><span class="msg" id="chalMsg" role="status"></span></div>
+      </div>
+      <div class="tiles">
+        <div class="tile hot"><b id="cJoined">0</b><span>Still in the 14 days</span></div>
+        <div class="tile"><b id="cPhotos">0</b><span>Photos in, call to book</span></div>
+        <div class="tile"><b id="cCall">0</b><span>Call done, refund to send</span></div>
+        <div class="tile"><b id="cRefunded">0</b><span>Refunded</span></div>
+        <div class="tile"><b id="cMissed">0</b><span>Didn't finish</span></div>
+        <div class="tile"><b id="cRate">0%</b><span>Finish rate</span></div>
+      </div>
+      <div class="panel">
+        <h3>The list</h3>
+        <p class="dim" style="font-size:.9rem">Check the email against the Payhip order before you refund. Move the status along as each step happens: <b>Joined</b> &rarr; <b>Photos in</b> &rarr; <b>Call done</b> &rarr; <b>Refunded</b>. Use <b>Didn't finish</b> if they miss a deadline.</p>
+        <div class="scroll"><table><thead><tr><th>Joined</th><th>Email</th><th>Book</th><th>Where they are</th><th>Status</th><th>Note</th><th></th></tr></thead><tbody id="chalBody"></tbody></table></div>
+        <p class="empty" id="chalEmpty" hidden>Nobody yet.</p>
+      </div>
+    </section>
+
     <!-- SALES -->
     <section id="tab-sales" hidden>
       <div class="head"><div><h2>Sales</h2><p class="dim">Payhip takes the money, and it is not connected to this page yet. Until it is, log each sale here from your Payhip emails so the numbers add up.</p></div></div>
@@ -358,7 +402,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     var own=await sb.rpc('is_admin'); if(own.data){$('#teamTab').hidden=false; loadTeam()}
     $('#whoami').textContent=s.user.email||'';
     $('#gate').hidden=true; $('#app').hidden=false;
-    await loadSettings(); loadStats(); loadSales(); audit();
+    await loadSettings(); loadStats(); loadSales(); loadChallenge(); audit();
   }
   $('#login').addEventListener('submit',async function(e){
     e.preventDefault();
@@ -435,7 +479,87 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     var ends=$('#ends').value;
     if(on&&ends&&Date.parse(ends)<Date.now()){say($('#shopMsg'),'The end time is in the past, so the sale would not show. Change it or clear it.','bad');return}
     save('shop',{sale:on,discount:d,bundleDiscount:bd,saleName:$('#saleName').value.trim(),badge:$('#badge').value.trim(),
-      code:$('#code').value.trim(),ends:ends,price:price,bundlePrice:bundle,links:links,bundleLink:bl},$('#shopMsg'));
+      code:$('#code').value.trim(),ends:ends,price:price,bundlePrice:bundle,links:links,bundleLink:bl,challenge:$('#chalOn').checked},$('#shopMsg'));
+  });
+
+  /* ---------- 14-day challenge ---------- */
+  var NAMES={}; BOOKS.forEach(function(b){NAMES[b[0]]=b[1]}); NAMES.bundle='All six books';
+  var STATUS=[['joined','Joined'],['photos','Photos in'],['call','Call done'],['refunded','Refunded'],['missed',"Didn't finish"]];
+  var chalRows=[];
+  $('#saveChal').addEventListener('click',function(){
+    save('shop',Object.assign({},settings.shop,{challenge:$('#chalOn').checked}),$('#chalMsg'));
+  });
+  function dayOf(at){return Math.floor((Date.now()-Date.parse(at))/864e5)+1}
+  function plus(at,n){var d=new Date(Date.parse(at)+n*864e5);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+  function where(r){
+    var d=dayOf(r.at), s=r.status;
+    if(s==='refunded') return ['off','Done'];
+    if(s==='missed') return ['off','Out'];
+    if(s==='call') return ['warn','Refund due'];
+    if(s==='photos') return ['warn','Book the call'];
+    if(d>17) return ['late','No photos by day 17'];
+    if(d>14) return ['warn','Day '+d+': photos due '+plus(r.at,16)];
+    return ['ok','Day '+Math.max(1,d)+' of 14'];
+  }
+  function needsMe(r){var d=dayOf(r.at);return r.status==='photos'||r.status==='call'||(r.status==='joined'&&d>17)}
+  function renderChal(){
+    var f=$('#chalFilter').value, body=$('#chalBody'); body.textContent='';
+    var rows=chalRows.filter(function(r){
+      if(f==='all') return true;
+      if(f==='done') return r.status==='refunded'||r.status==='missed';
+      if(f==='action') return needsMe(r);
+      return r.status!=='refunded'&&r.status!=='missed';
+    });
+    $('#chalEmpty').hidden=rows.length>0; $('#chalEmpty').textContent=chalRows.length?'Nobody in this view.':'Nobody yet.';
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      function td(c){var x=document.createElement('td');if(c)x.className=c;tr.appendChild(x);return x}
+      var t=td(); t.textContent=new Date(r.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); var sm=document.createElement('small'); sm.textContent='Day 14 is '+plus(r.at,13); t.appendChild(sm);
+      var e=td(); var m=document.createElement('div'); m.className='mail'; var a=document.createElement('a'); a.href='mailto:'+r.email; a.textContent=r.email;
+      var cp=document.createElement('button'); cp.type='button'; cp.className='ghost small'; cp.textContent='Copy';
+      cp.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(r.email).then(function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy'},1200)})});
+      m.appendChild(a); m.appendChild(cp); e.appendChild(m);
+      td().textContent=NAMES[r.product]||r.product;
+      var w=where(r), wt=td(); var pill=document.createElement('span'); pill.className='day '+w[0]; pill.textContent=w[1]; wt.appendChild(pill);
+      var st=td(); var sel=document.createElement('select'); STATUS.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];o.selected=s[0]===r.status;sel.appendChild(o)}); st.appendChild(sel);
+      var nt=td(); var inp=document.createElement('input'); inp.type='text'; inp.maxLength=200; inp.value=r.note||''; inp.placeholder='e.g. call Tue 7pm'; nt.appendChild(inp);
+      var ac=td(); var box=document.createElement('div'); box.className='row-act';
+      var sv=document.createElement('button'); sv.type='button'; sv.className='small'; sv.textContent='Save';
+      sv.addEventListener('click',async function(){
+        sv.disabled=true; var u=await sb.from('stack_challenge').update({status:sel.value,note:inp.value.trim()||null,updated_at:new Date().toISOString()}).eq('id',r.id);
+        sv.disabled=false; if(u.error){say($('#chalMsg'),'Not saved: '+u.error.message,'bad');return}
+        r.status=sel.value; r.note=inp.value.trim(); say($('#chalMsg'),'Saved.','good'); renderChal(); chalTiles();
+      });
+      var rm=document.createElement('button'); rm.type='button'; rm.className='ghost small'; rm.textContent='Remove';
+      rm.addEventListener('click',async function(){
+        if(!confirm('Remove '+r.email+' from the list? This cannot be undone.')) return;
+        rm.disabled=true; var d=await sb.from('stack_challenge').delete().eq('id',r.id);
+        if(d.error){rm.disabled=false;say($('#chalMsg'),'Not removed: '+d.error.message,'bad');return}
+        chalRows=chalRows.filter(function(x){return x.id!==r.id}); renderChal(); chalTiles();
+      });
+      box.appendChild(sv); box.appendChild(rm); ac.appendChild(box);
+      body.appendChild(tr);
+    });
+  }
+  function chalTiles(){
+    var n=function(s){return chalRows.filter(function(r){return r.status===s}).length};
+    var late=chalRows.filter(function(r){return r.status==='joined'&&dayOf(r.at)>17}).length;
+    $('#cJoined').textContent=(n('joined')-late).toLocaleString('en-GB');
+    $('#cPhotos').textContent=n('photos'); $('#cCall').textContent=n('call'); $('#cRefunded').textContent=n('refunded'); $('#cMissed').textContent=(n('missed')+late).toLocaleString('en-GB');
+    var done=n('refunded')+n('missed')+late; $('#cRate').textContent=done?Math.round(n('refunded')/done*100)+'%':'0%';
+    var act=chalRows.filter(needsMe).length; $('#chalPip').textContent=act; $('#chalPip').hidden=!act;
+  }
+  async function loadChallenge(){
+    $('#chalOn').checked = settings.shop.challenge!==false;
+    var r=await sb.from('stack_challenge').select('id,at,email,product,status,note').order('at',{ascending:false}).limit(500);
+    if(r.error){$('#chalEmpty').hidden=false;$('#chalEmpty').textContent='Could not load the list: '+r.error.message+' (has supabase/stack-challenge.sql been run?)';return}
+    chalRows=r.data||[]; renderChal(); chalTiles();
+  }
+  $('#chalFilter').addEventListener('change',renderChal); $('#chalRefresh').addEventListener('click',loadChallenge);
+  $('#chalCsv').addEventListener('click',function(){
+    var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+    var csv=['Joined,Email,Book,Status,Day,Note'].concat(chalRows.map(function(r){return [r.at.slice(0,10),r.email,NAMES[r.product]||r.product,r.status,dayOf(r.at),r.note||''].map(q).join(',')})).join('\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='stack-challenge.csv'; a.click();
   });
 
   /* sale preview: the same sums the site does */
@@ -506,7 +630,8 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 
   /* ---------- overview ---------- */
   var NICE={'cta:hero':'Hero button','cta:method':'"How the method works" link','cta:sample':'Read a free chapter','cta:final':'Bottom "Choose your language" button','buy:bundle':'Buy: all six books'};
-  BOOKS.forEach(function(b){NICE['buy:'+b[0]]='Buy: '+b[1]});
+  NICE['cta:challenge']='Challenge: "how it works" / "pick a book"'; NICE['challenge:skip']='Challenge: skipped the tick box'; NICE['challenge:join:bundle']='Challenge: joined (all six)';
+  BOOKS.forEach(function(b){NICE['buy:'+b[0]]='Buy: '+b[1]; NICE['challenge:join:'+b[0]]='Challenge: joined ('+b[1]+')'});
   function bars(el,rows,labelKey){
     el.textContent='';
     if(!rows||!rows.length){var p=document.createElement('p');p.className='empty';p.textContent='Nothing yet.';el.appendChild(p);return}
