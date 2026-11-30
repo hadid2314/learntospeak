@@ -221,7 +221,7 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
         <span class="hint" style="margin-bottom:18px">On: the site shows the full price crossed out with the sale price next to it, plus the strip at the top.</span>
         <div class="row three">
           <div class="field"><label for="discount">Off one book (%)</label><input id="discount" type="number" min="0" max="95" step="1"><span class="hint">0 = no discount on single books.</span></div>
-          <div class="field"><label for="bundleDiscount">Off all six (%)</label><input id="bundleDiscount" type="number" min="0" max="95" step="1"><span class="hint">Can be different from the single books.</span></div>
+          <div class="field"><label for="bundleDiscount">Off all 14 (%)</label><input id="bundleDiscount" type="number" min="0" max="95" step="1"><span class="hint">Can be different from the single books.</span></div>
           <div class="field"><label for="saleName">Sale name</label><input id="saleName" type="text" maxlength="30" placeholder="Black Friday"><span class="hint">Starts the top strip. Can be empty.</span></div>
         </div>
         <div class="row three">
@@ -236,7 +236,7 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
         <h3>Full prices</h3>
         <div class="row two">
           <div class="field"><label for="price">One book (&pound;)</label><input id="price" type="number" min="1" step="0.01"></div>
-          <div class="field"><label for="bundlePrice">All six books (&pound;)</label><input id="bundlePrice" type="number" min="1" step="0.01"></div>
+          <div class="field"><label for="bundlePrice">All 14 books (&pound;)</label><input id="bundlePrice" type="number" min="1" step="0.01"></div>
         </div>
       </div>
       <div class="panel">
@@ -382,7 +382,7 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
 <script>
 (function(){
   var SB_URL='https://eilldlbssclhcooapxmt.supabase.co', SB_KEY='sb_publishable_tViO-C9zdgKKgljn9vRkQg_TR3ZVqLQ';
-  var BOOKS=[['spanish','Spanish'],['french','French'],['german','German'],['urdu','Urdu'],['arabic-egyptian','Arabic (Egyptian)'],['arabic-saudi','Arabic (Saudi)']];
+  var BOOKS=[['spanish','Spanish','mY0Jy'],['french','French','7aVQh'],['german','German','sbxgM'],['italian','Italian','Qd43A'],['turkish','Turkish','JDFar'],['urdu','Urdu','oi4pe'],['hindi','Hindi','9K5cw'],['punjabi-shahmukhi','Punjabi (Shahmukhi)','ai9hk'],['punjabi-gurmukhi','Punjabi (Gurmukhi)','UZDGW'],['arabic-egyptian','Arabic (Egyptian)','EsUxo'],['arabic-saudi','Arabic (Saudi)','VCUcG'],['arabic-levantine','Arabic (Levantine)','ZzJ9l'],['persian','Persian','Ybo2h'],['mandarin','Mandarin','wYV1K']];
   var DEFAULTS={price:35,bundlePrice:99,
     title:'The Stack Method | Speak a new language in 1,000 words',
     description:'Language books that get you speaking. One chapter a night, about 30 minutes, about 12 new words. Spanish, French, German, Urdu and Arabic.'};
@@ -460,10 +460,10 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
   })});
 
   /* ---------- settings ---------- */
-  $('#links').innerHTML=BOOKS.concat([['bundle','All six books']]).map(function(b){
+  $('#links').innerHTML=BOOKS.concat([['bundle','All 14 books']]).map(function(b){
     return '<div class="field"><label for="link-'+b[0]+'">'+b[1]+'</label><input id="link-'+b[0]+'" type="url" placeholder="https://payhip.com/b/..."></div>';
   }).join('');
-  $('#saleProduct').innerHTML=BOOKS.concat([['bundle','All six books']]).map(function(b){return '<option>'+b[1]+'</option>'}).join('');
+  $('#saleProduct').innerHTML=BOOKS.concat([['bundle','All 14 books']]).map(function(b){return '<option>'+b[1]+'</option>'}).join('');
 
   async function loadSettings(){
     var r=await sb.from('stack_settings').select('key,value');
@@ -477,7 +477,7 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
     $('#badge').value = shop.badge||''; $('#code').value = shop.code||''; $('#ends').value = shop.ends||'';
     $('#price').value = shop.price||DEFAULTS.price;
     $('#bundlePrice').value = shop.bundlePrice||DEFAULTS.bundlePrice;
-    BOOKS.forEach(function(b){$('#link-'+b[0]).value=(shop.links&&shop.links[b[0]])||''});
+    BOOKS.forEach(function(b){$('#link-'+b[0]).value=(shop.links&&shop.links[b[0]])||(b[2]?'https://payhip.com/b/'+b[2]:'')});
     $('#link-bundle').value=shop.bundleLink||'';
     $('#strip').value=settings.content.strip||''; $('#heroLead').value=settings.content.heroLead||'';
     $('#seoTitle').value=settings.seo.title||DEFAULTS.title; $('#seoDesc').value=settings.seo.description||DEFAULTS.description;
@@ -497,7 +497,7 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
   $('#saveShop').addEventListener('click',function(){
     var links={}, bad=[];
     BOOKS.forEach(function(b){var v=cleanLink($('#link-'+b[0]).value); links[b[0]]=v; if(v&&!/^https:\/\/(www\.)?payhip\.com\//.test(v)) bad.push(b[1])});
-    var bl=cleanLink($('#link-bundle').value); if(bl&&!/^https:\/\/(www\.)?payhip\.com\//.test(bl)) bad.push('All six books');
+    var bl=cleanLink($('#link-bundle').value); if(bl&&!/^https:\/\/(www\.)?payhip\.com\//.test(bl)) bad.push('All 14 books');
     if(bad.length){say($('#shopMsg'),'These links are not Payhip links: '+bad.join(', ')+'. Fix them, then save.','bad');return}
     var price=+$('#price').value, bundle=+$('#bundlePrice').value;
     if(!(price>0)||!(bundle>0)){say($('#shopMsg'),'Prices must be more than 0.','bad');return}
@@ -512,7 +512,7 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
   });
 
   /* ---------- 14-day challenge ---------- */
-  var NAMES={}; BOOKS.forEach(function(b){NAMES[b[0]]=b[1]}); NAMES.bundle='All six books';
+  var NAMES={}; BOOKS.forEach(function(b){NAMES[b[0]]=b[1]}); NAMES.bundle='All 14 books';
   var STATUS=[['joined','Joined'],['photos','Photos in'],['call','Call done'],['refunded','Refunded'],['missed',"Didn't finish"]];
   var chalRows=[];
   $('#saveChal').addEventListener('click',function(){
@@ -602,13 +602,13 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
     if(on&&ends&&Date.parse(ends)<Date.now()) on=false;
     var lab=$('#badge').value.trim(), code=$('#code').value.trim(), name=$('#saleName').value.trim();
     function was(full,p){var now=Math.round(full*(100-p))/100; return on&&p>0? gbp(now)+', with '+gbp(full)+' crossed out and "'+(lab||(p===50?'Half price':p+'% off'))+'"' : gbp(full)+' (full price)'}
-    line('One book shows:',was(price,d)); line('All six shows:',was(bundle,bd));
+    line('One book shows:',was(price,d)); line('All 14 shows:',was(bundle,bd));
     if(!on){line('Top strip:','hidden, because the sale is off'+(($('#sale').checked)?' (the end time has passed)':'')+'.');return}
     var custom=$('#strip').value.trim(), off=function(p){return p===50?'half price':p+'% off'}, t;
     if(custom) t=custom;
     else{
       if(d>0&&bd>0) t=d===bd?'Every book is '+off(d)+', and so is the full set.':'Every book is '+off(d)+'. The full set is '+off(bd)+'.';
-      else if(d>0) t='Every book is '+off(d)+'.'; else if(bd>0) t='The full set of six is '+off(bd)+'.'; else t='';
+      else if(d>0) t='Every book is '+off(d)+'.'; else if(bd>0) t='The full set of 14 is '+off(bd)+'.'; else t='';
       if(t&&name) t=name+': '+t.charAt(0).toLowerCase()+t.slice(1);
       if(t&&code) t+=' Use code '+code+' at checkout.';
       if(t&&ends) t+=' Ends '+new Date(ends).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'.';
@@ -658,8 +658,8 @@ td .mail a{font-weight:700;overflow-wrap:anywhere}
   });
 
   /* ---------- overview ---------- */
-  var NICE={'cta:hero':'Hero button','cta:method':'"How the method works" link','cta:sample':'Read a free chapter','cta:final':'Bottom "Choose your language" button','buy:bundle':'Buy: all six books'};
-  NICE['cta:challenge']='Challenge: "how it works" / "pick a book"'; NICE['challenge:skip']='Challenge: skipped the tick box'; NICE['challenge:join:bundle']='Challenge: joined (all six)';
+  var NICE={'cta:hero':'Hero button','cta:method':'"How the method works" link','cta:sample':'Read a free chapter','cta:final':'Bottom "Choose your language" button','buy:bundle':'Buy: all 14 books'};
+  NICE['cta:challenge']='Challenge: "how it works" / "pick a book"'; NICE['challenge:skip']='Challenge: skipped the tick box'; NICE['challenge:join:bundle']='Challenge: joined (all 14)';
   BOOKS.forEach(function(b){NICE['buy:'+b[0]]='Buy: '+b[1]; NICE['challenge:join:'+b[0]]='Challenge: joined ('+b[1]+')'});
   function bars(el,rows,labelKey){
     el.textContent='';
