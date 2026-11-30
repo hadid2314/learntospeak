@@ -73,6 +73,11 @@ p{margin:0 0 16px;max-width:60ch}
 /* sale strip + header */
 .strip{background:var(--ink);color:var(--yellow);text-align:center;font-weight:800;padding:10px var(--gutter);font-size:1rem}
 .strip b{color:#fff;font-weight:800}
+.strip.roll{padding:10px 0;overflow:hidden;white-space:nowrap;text-align:left}
+.strip.roll .track{display:inline-flex;width:max-content;animation:roll 28s linear infinite}
+.strip.roll .track span{padding-right:3rem;text-transform:uppercase;letter-spacing:.06em}
+.strip.roll:hover .track{animation-play-state:paused}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
 header{background:var(--orange)}
 .logo{font:400 1.25rem/1 var(--head);text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
@@ -297,6 +302,9 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   html{scroll-behavior:auto}
   .btn,.fan img,.book img,.blocks i,.stick{transition:none}
   .hello.swap{animation:none}
+  .strip.roll{white-space:normal;text-align:center;padding:10px var(--gutter)}
+  .strip.roll .track{animation:none;width:auto}
+  .strip.roll .track span[aria-hidden]{display:none}
 }
 </style>
 </head>
@@ -582,6 +590,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   var ENDS = '';              // e.g. 2026-11-30T23:30. The sale turns itself off after this.
   var STRIP = '';             // custom strip text. empty = written from the settings above
   var FULL = 35, BUNDLE_FULL = 99;
+  /* Limited-time offer: fixed prices shown against the full prices above, with a scrolling strip.
+     Set OFFER = false to end it (the admin sale settings then take over again). */
+  var OFFER = true, OFFER_PRICE = 10, OFFER_BUNDLE = 40;
+  var OFFER_BADGE = 'Limited time';
   var CHALLENGE = true;       // the 14-day challenge. false hides it everywhere and buy buttons go straight to Payhip.
   var BUNDLE_LINK = '';       // Payhip link for the six-book set
   var BOOKS = [
@@ -601,11 +613,22 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   function saleOn(){var t=endTime(); return SALE && !(t&&Date.now()>t)}
   function cut(full,pct){return Math.round(full*(100-pct))/100}
   function badge(pct){return BADGE||(pct===50?'Half price':pct+'% off')}
+  function offerHTML(now,full){
+    return gbp(now)+' <s>'+gbp(full)+'</s> <em>'+esc(OFFER_BADGE)+'</em>';
+  }
+  function offerStrip(){
+    var parts=['Limited time only','Every book now '+gbp(OFFER_PRICE)+', was '+gbp(FULL),'All six books for '+gbp(OFFER_BUNDLE)+', was '+gbp(BUNDLE_FULL)];
+    var line=parts.map(function(p){return '<span>'+esc(p)+' &#9733;</span>'}).join('');
+    var copy=parts.map(function(p){return '<span aria-hidden="true">'+esc(p)+' &#9733;</span>'}).join('');
+    var s=$('#strip'); s.className='strip roll'; s.setAttribute('aria-label',parts.join('. ')+'.');
+    s.innerHTML='<div class="track">'+line+copy+line.replace(/<span>/g,'<span aria-hidden="true">')+copy+'</div>';
+    s.hidden=false;
+  }
   function priceHTML(full,pct){
     return saleOn()&&pct>0 ? gbp(cut(full,pct))+' <s>'+gbp(full)+'</s> <em>'+esc(badge(pct))+'</em>' : gbp(full);
   }
   function codeHTML(pct){
-    return saleOn()&&pct>0&&CODE ? '<p class="code">Use code <b>'+esc(CODE)+'</b> at checkout</p>' : '';
+    return !OFFER&&saleOn()&&pct>0&&CODE ? '<p class="code">Use code <b>'+esc(CODE)+'</b> at checkout</p>' : '';
   }
   function stripText(){
     if(STRIP) return STRIP;
@@ -626,19 +649,19 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     return CHALLENGE ? '<p class="freeline" data-chal>Free if you finish the 14-day challenge</p>' : '';
   }
   function render(){
-    var st=saleOn()?stripText():'';
-    $('#strip').textContent=st; $('#strip').hidden=!st;
+    if(OFFER) offerStrip();
+    else { var st=saleOn()?stripText():''; $('#strip').className='strip'; $('#strip').removeAttribute('aria-label'); $('#strip').textContent=st; $('#strip').hidden=!st; }
     $('#shelf').innerHTML = BOOKS.map(function(b){
       return '<article class="book">'+
         '<img src="img/'+b.img+'.jpg" width="640" height="904" loading="lazy" alt="Cover of the '+b.name+' book">'+
         '<h3>'+b.name+'</h3>'+
         '<p>'+b.chapters+' chapters, one a night</p>'+
-        '<div class="price">'+priceHTML(FULL,DISCOUNT)+'</div>'+
+        '<div class="price">'+(OFFER?offerHTML(OFFER_PRICE,FULL):priceHTML(FULL,DISCOUNT))+'</div>'+
         codeHTML(DISCOUNT)+freeHTML()+
         buyHTML(b.link,'Buy the '+b.name.replace(/ \(.+\)/,'')+' book',b.img,'the '+b.name+' book')+
       '</article>';
     }).join('');
-    $('#bundlePrice').innerHTML = priceHTML(BUNDLE_FULL,BUNDLE_DISCOUNT);
+    $('#bundlePrice').innerHTML = OFFER?offerHTML(OFFER_BUNDLE,BUNDLE_FULL):priceHTML(BUNDLE_FULL,BUNDLE_DISCOUNT);
     $('#bundleBtn').innerHTML = codeHTML(BUNDLE_DISCOUNT)+(CHALLENGE?'<p class="freeline" data-chal style="margin:0 0 14px">Free if you finish the 14-day challenge</p>':'')+buyHTML(BUNDLE_LINK,'Buy all six','bundle','all six books');
     $('#sixFull').textContent = gbp(FULL*BOOKS.length);
     [].forEach.call(document.querySelectorAll('[data-chal]'),function(el){el.hidden=!CHALLENGE});
