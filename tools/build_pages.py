@@ -58,7 +58,7 @@ def head(title, desc, canon, img, extra=''):
 <div class="strip"><div class="track">{"".join(f"<span{' aria-hidden=\"true\"' if i else ''}>Limited time only &#9733; Every book &pound;{PRICE}, was &pound;{FULL} &#9733; All 14 books for &pound;50 &#9733;</span>" for i in range(4))}</div></div>
 <header><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"><span></span><span></span><span></span></i>The Stack Method</a><a class="btn sm" href="/#books">All 14 books</a></div></header>
 '''
-FOOT=f'''<footer><div class="wrap"><span>The Stack Method &middot; PDF language books</span><span class="links"><a href="/">Home</a><a rel="noopener" href="https://www.instagram.com/learntospeak.courses/">Instagram</a><a href="/partners/">Earn &pound;4 a book</a><a href="/terms.html">Terms and privacy</a></span><span>&copy; 2026 The Stack Method</span></div></footer>
+FOOT=f'''<footer><div class="wrap"><span>The Stack Method &middot; PDF language books</span><span class="links"><a href="/">Home</a><a href="/quiz/">Which language? Quiz</a><a rel="noopener" href="https://www.instagram.com/learntospeak.courses/">Instagram</a><a href="/partners/">Earn &pound;4 a book</a><a href="/terms.html">Terms and privacy</a></span><span>&copy; 2026 The Stack Method</span></div></footer>
 </body></html>'''
 def page(r):
     slug,name,word,ch,buy,free,bub,aud,pack,note=r
@@ -139,7 +139,9 @@ def partners():
 for r in L:
     os.makedirs(r[0],exist_ok=True); open(f'{r[0]}/index.html','w').write(page(r))
 os.makedirs('partners',exist_ok=True); open('partners/index.html','w').write(partners())
-urls=['','terms.html','partners/']+[r[0]+'/' for r in L]
+import sys; sys.path.insert(0,'tools'); from quiz import quiz
+os.makedirs('quiz',exist_ok=True); open('quiz/index.html','w').write(quiz(L,head,FOOT,SITE))
+urls=['','terms.html','partners/','quiz/']+[r[0]+'/' for r in L]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-01</lastmod></url>\n' for u in urls)+'</urlset>\n'
 open('sitemap.xml','w').write(sm)
 print('built',len(L),'language pages + partners')
