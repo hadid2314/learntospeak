@@ -192,6 +192,10 @@ h1{font-size:clamp(2.9rem,6.3vw,5rem);line-height:.9}
 .books .btn{box-shadow:5px 5px 0 var(--yellow)}
 .books .btn:hover{box-shadow:7px 7px 0 var(--yellow)}
 
+.book .more{font-size:.95rem;margin-top:-2px}
+.packs{margin-top:64px}.packgrid{display:grid;gap:30px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pack{display:flex;flex-direction:column;gap:12px;background:var(--paper);border:var(--line);border-radius:22px;padding:18px;box-shadow:8px 8px 0 var(--ink)}
+.pack img{border-radius:14px}.pack p{margin:0;font-weight:600}.pack .btn{align-self:flex-start}
 .bundle{margin-top:56px;display:grid;gap:26px;align-items:center;padding:clamp(26px,4vw,46px);background:var(--ink);color:#fff;border-radius:28px;box-shadow:10px 10px 0 var(--coral)}
 @media (min-width:900px){.bundle{grid-template-columns:1.3fr .7fr}}
 .bundle h2{font-size:clamp(1.9rem,4.4vw,3.2rem);color:var(--yellow);margin-bottom:14px}
@@ -503,6 +507,15 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         </div>
       </div>
 
+      <div class="packs" id="packs">
+        <h2>Or pick a pack</h2>
+        <div class="packgrid">
+          <article class="pack"><img src="img/pack-south-asian.jpg" width="800" height="800" loading="lazy" alt="Urdu, Hindi and both Punjabi covers"><h3>South Asian Pack</h3><p>Urdu, Hindi, Punjabi (Shahmukhi) and Punjabi (Gurmukhi)</p><div class="price">&pound;25 <s>&pound;40</s></div><a class="btn" rel="noopener" data-t="buy:pack-south-asian" href="https://payhip.com/b/CIteU">Get the pack</a></article>
+          <article class="pack"><img src="img/pack-arabic.jpg" width="800" height="800" loading="lazy" alt="Egyptian, Saudi and Levantine Arabic covers"><h3>Arabic Pack</h3><p>Egyptian, Saudi and Levantine dialects</p><div class="price">&pound;20 <s>&pound;30</s></div><a class="btn" rel="noopener" data-t="buy:pack-arabic" href="https://payhip.com/b/rJ7Ij">Get the pack</a></article>
+          <article class="pack"><img src="img/pack-holiday.jpg" width="800" height="800" loading="lazy" alt="Spanish, French, Italian and Turkish covers"><h3>Holiday Pack</h3><p>Spanish, French, Italian and Turkish</p><div class="price">&pound;25 <s>&pound;40</s></div><a class="btn" rel="noopener" data-t="buy:pack-holiday" href="https://payhip.com/b/DMkfB">Get the pack</a></article>
+        </div>
+      </div>
+
       <ol class="steps" aria-label="How buying works">
         <li><b>Pick your book</b>Tap buy on one language, or take all 14.</li>
         <li data-chal><b>Tick &ldquo;I&rsquo;m in&rdquo;</b>A box pops up. Tick it to join the 14-day challenge and get a full refund if you finish. Or skip it.</li>
@@ -562,6 +575,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
       <a id="footMail" hidden href="#">Contact</a>
       <a id="footIg" hidden rel="noopener" href="#">Instagram</a>
       <a id="footTt" hidden rel="noopener" href="#">TikTok</a>
+      <a href="/partners/">Earn &pound;4 a book</a>
       <a href="terms.html">Terms and privacy</a>
     </span>
     <span>&copy; 2026 The Stack Method</span>
@@ -609,17 +623,17 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     {name:'Spanish',              img:'spanish',           chapters:82, link:'https://payhip.com/b/mY0Jy'},
     {name:'French',               img:'french',            chapters:82, link:'https://payhip.com/b/7aVQh'},
     {name:'German',               img:'german',            chapters:82, link:'https://payhip.com/b/sbxgM'},
-    {name:'Italian',              img:'italian',           chapters:80, link:'https://payhip.com/b/Qd43A'},
-    {name:'Turkish',              img:'turkish',           chapters:80, link:'https://payhip.com/b/JDFar'},
+    {name:'Italian',              img:'italian',           chapters:80, link:'https://payhip.com/b/Qd43A', free:'https://payhip.com/b/Htov9'},
+    {name:'Turkish',              img:'turkish',           chapters:80, link:'https://payhip.com/b/JDFar', free:'https://payhip.com/b/wia4S'},
     {name:'Urdu',                 img:'urdu',              chapters:79, link:'https://payhip.com/b/oi4pe'},
-    {name:'Hindi',                img:'hindi',             chapters:80, link:'https://payhip.com/b/9K5cw'},
-    {name:'Punjabi (Shahmukhi)',  img:'punjabi-shahmukhi', chapters:80, link:'https://payhip.com/b/ai9hk'},
-    {name:'Punjabi (Gurmukhi)',   img:'punjabi-gurmukhi',  chapters:80, link:'https://payhip.com/b/UZDGW'},
+    {name:'Hindi',                img:'hindi',             chapters:80, link:'https://payhip.com/b/9K5cw', free:'https://payhip.com/b/Z0uWa'},
+    {name:'Punjabi (Shahmukhi)',  img:'punjabi-shahmukhi', chapters:80, link:'https://payhip.com/b/ai9hk', free:'https://payhip.com/b/29ojN'},
+    {name:'Punjabi (Gurmukhi)',   img:'punjabi-gurmukhi',  chapters:80, link:'https://payhip.com/b/UZDGW', free:'https://payhip.com/b/0KN7S'},
     {name:'Arabic (Egyptian)',    img:'arabic-egyptian',   chapters:83, link:'https://payhip.com/b/EsUxo'},
     {name:'Arabic (Saudi)',       img:'arabic-saudi',      chapters:83, link:'https://payhip.com/b/VCUcG'},
-    {name:'Arabic (Levantine)',   img:'arabic-levantine',  chapters:80, link:'https://payhip.com/b/ZzJ9l'},
-    {name:'Persian',              img:'persian',           chapters:80, link:'https://payhip.com/b/Ybo2h'},
-    {name:'Mandarin',             img:'mandarin',          chapters:80, link:'https://payhip.com/b/wYV1K'}
+    {name:'Arabic (Levantine)',   img:'arabic-levantine',  chapters:80, link:'https://payhip.com/b/ZzJ9l', free:'https://payhip.com/b/gnvoZ'},
+    {name:'Persian',              img:'persian',           chapters:80, link:'https://payhip.com/b/Ybo2h', free:'https://payhip.com/b/UtPWE'},
+    {name:'Mandarin',             img:'mandarin',          chapters:80, link:'https://payhip.com/b/wYV1K', free:'https://payhip.com/b/k0SAc'}
   ];
   /* ================================== */
 
@@ -676,6 +690,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         '<div class="price">'+(OFFER?offerHTML(OFFER_PRICE,FULL):priceHTML(FULL,DISCOUNT))+'</div>'+
         codeHTML(DISCOUNT)+freeHTML()+
         buyHTML(b.link,'Buy the '+b.name.replace(/ \(.+\)/,'')+' book',b.img,'the '+b.name+' book')+
+        '<p class="more">'+(b.free?'<a class="plain" rel="noopener" data-t="free:'+b.img+'" href="'+esc(b.free)+'">Read chapter 1 free</a> &middot; ':'')+'<a class="plain" href="/'+b.img+'/">More about this book</a></p>'+
       '</article>';
     }).join('');
     $('#bundlePrice').innerHTML = OFFER?offerHTML(OFFER_BUNDLE,OFFER_PRICE*BOOKS.length):priceHTML(BUNDLE_FULL,BUNDLE_DISCOUNT);
@@ -685,7 +700,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   }
   function okUrl(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)}
   function extras(x){
-    if(okUrl(x.sampleLink)) [].forEach.call(document.querySelectorAll('[data-sample]'),function(a){a.href=x.sampleLink;a.hidden=false});
+    [].forEach.call(document.querySelectorAll('[data-sample]'),function(a){a.href=okUrl(x.sampleLink)?x.sampleLink:'#books';a.hidden=false});
     if(typeof x.email==='string'&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email)){$('#footMail').href='mailto:'+x.email;$('#footMail').hidden=false}
     if(okUrl(x.instagram)){$('#footIg').href=x.instagram;$('#footIg').hidden=false}
     if(okUrl(x.tiktok)){$('#footTt').href=x.tiktok;$('#footTt').hidden=false}
