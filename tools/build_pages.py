@@ -14,16 +14,16 @@ PACKS={
 H='heritage'; A='arabic'; T='travel'
 L=[ # slug, display, lang word, chapters, buy, free, bubbles, audience, pack, note
  ('spanish','Spanish','Spanish',82,'mY0Jy',None,['¡Hola!','¿Qué tal?','¡Gracias!'],T,'holiday',''),
- ('french','French','French',82,'7aVQh',None,['Bonjour !','Ça va ?','Merci !'],T,'holiday',''),
- ('german','German','German',82,'sbxgM',None,['Hallo!',"Wie geht's?",'Danke!'],T,None,''),
+ ('french','French','French',82,'7aVQh','NSr8t',['Bonjour !','Ça va ?','Merci !'],T,'holiday',''),
+ ('german','German','German',82,'sbxgM','Choa1',['Hallo!',"Wie geht's?",'Danke!'],T,None,''),
  ('italian','Italian','Italian',80,'Qd43A','Htov9',['Ciao!','Caffè?','Grazie!'],T,'holiday',''),
  ('turkish','Turkish','Turkish',80,'JDFar','wia4S',['Merhaba!','Çay?','Teşekkürler!'],T,'holiday',''),
- ('urdu','Urdu','Urdu',79,'oi4pe',None,['Salaam!','Chai?','Shukriya!'],H,'south-asian','Spoken Urdu first, with the formal word in brackets, and a SAY IT guide for every word.'),
+ ('urdu','Urdu','Urdu',79,'oi4pe','Mz49P',['Salaam!','Chai?','Shukriya!'],H,'south-asian','Spoken Urdu first, with the formal word in brackets, and a SAY IT guide for every word.'),
  ('hindi','Hindi','Hindi',80,'9K5cw','Z0uWa',['Namaste!','Chai?','Shukriya!'],H,'south-asian','Everyday spoken Hindi, written in easy English letters with a SAY IT guide for every word.'),
  ('punjabi-shahmukhi','Punjabi (Shahmukhi)','Punjabi',80,'ai9hk','29ojN',['Salaam!','Chaa?','Shukriya!'],H,'south-asian','This edition shows every word in Shahmukhi, the script used in Pakistan, next to easy English-letter spellings. Prefer Gurmukhi? <a href="/punjabi-gurmukhi/">See the Gurmukhi edition</a>.'),
  ('punjabi-gurmukhi','Punjabi (Gurmukhi)','Punjabi',80,'UZDGW','0KN7S',['Sat sri akaal!','Chaa?','Dhanvaad!'],H,'south-asian','This edition shows every word in Gurmukhi, the script used in Indian Punjab, next to easy English-letter spellings. Prefer Shahmukhi? <a href="/punjabi-shahmukhi/">See the Shahmukhi edition</a>.'),
- ('arabic-egyptian','Arabic (Egyptian)','Egyptian Arabic',83,'EsUxo',None,['Ahlan!','Izzayyak?','Shukran!'],A,'arabic','The spoken Arabic of Egypt, the dialect of most Arabic films and TV. Every word in English letters and Arabic script.'),
- ('arabic-saudi','Arabic (Saudi)','Saudi Arabic',83,'VCUcG',None,['MarHaba!','Keef Haalak?','Shukran!'],A,'arabic','The spoken Arabic of Saudi Arabia and the Gulf, handy for Umrah, Hajj and work. Every word in English letters and Arabic script.'),
+ ('arabic-egyptian','Arabic (Egyptian)','Egyptian Arabic',83,'EsUxo','cNhGD',['Ahlan!','Izzayyak?','Shukran!'],A,'arabic','The spoken Arabic of Egypt, the dialect of most Arabic films and TV. Every word in English letters and Arabic script.'),
+ ('arabic-saudi','Arabic (Saudi)','Saudi Arabic',83,'VCUcG','Sk8m2',['MarHaba!','Keef Haalak?','Shukran!'],A,'arabic','The spoken Arabic of Saudi Arabia and the Gulf, handy for Umrah, Hajj and work. Every word in English letters and Arabic script.'),
  ('arabic-levantine','Arabic (Levantine)','Levantine Arabic',80,'ZzJ9l','gnvoZ',['Marhaba!','Kifak?','Shukran!'],A,'arabic','The spoken Arabic of Syria, Lebanon, Jordan and Palestine. Every word in English letters and Arabic script.'),
  ('persian','Persian','Persian',80,'Ybo2h','UtPWE',['Salaam!','Chai?','Mersi!'],'persian',None,'Everyday spoken Persian (Farsi), in easy English letters with a SAY IT guide for every word.'),
  ('mandarin','Mandarin','Mandarin',80,'wYV1K','k0SAc',['Nǐ hǎo!','Chá?','Xièxie!'],'mandarin',None,'Pinyin with tone marks for every word, plus a SAY IT guide so the tones come out right.'),
@@ -58,7 +58,7 @@ def head(title, desc, canon, img, extra=''):
 <div class="strip"><div class="track">{"".join(f"<span{' aria-hidden=\"true\"' if i else ''}>Limited time only &#9733; Every book &pound;{PRICE}, was &pound;{FULL} &#9733; All 14 books for &pound;50 &#9733;</span>" for i in range(4))}</div></div>
 <header><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"><span></span><span></span><span></span></i>The Stack Method</a><a class="btn sm" href="/#books">All 14 books</a></div></header>
 '''
-FOOT=f'''<footer><div class="wrap"><span>The Stack Method &middot; PDF language books</span><span class="links"><a href="/">Home</a><a href="/partners/">Earn &pound;4 a book</a><a href="/terms.html">Terms and privacy</a></span><span>&copy; 2026 The Stack Method</span></div></footer>
+FOOT=f'''<footer><div class="wrap"><span>The Stack Method &middot; PDF language books</span><span class="links"><a href="/">Home</a><a rel="noopener" href="https://www.instagram.com/learntospeak.courses/">Instagram</a><a href="/partners/">Earn &pound;4 a book</a><a href="/terms.html">Terms and privacy</a></span><span>&copy; 2026 The Stack Method</span></div></footer>
 </body></html>'''
 def page(r):
     slug,name,word,ch,buy,free,bub,aud,pack,note=r
