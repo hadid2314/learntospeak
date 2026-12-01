@@ -13,7 +13,7 @@ PACKS={
 }
 H='heritage'; A='arabic'; T='travel'
 L=[ # slug, display, lang word, chapters, buy, free, bubbles, audience, pack, note
- ('spanish','Spanish','Spanish',82,'mY0Jy',None,['¡Hola!','¿Qué tal?','¡Gracias!'],T,'holiday',''),
+ ('spanish','Spanish','Spanish',82,'mY0Jy','uyzhQ',['¡Hola!','¿Qué tal?','¡Gracias!'],T,'holiday',''),
  ('french','French','French',82,'7aVQh','NSr8t',['Bonjour !','Ça va ?','Merci !'],T,'holiday',''),
  ('german','German','German',82,'sbxgM','Choa1',['Hallo!',"Wie geht's?",'Danke!'],T,None,''),
  ('italian','Italian','Italian',80,'Qd43A','Htov9',['Ciao!','Caffè?','Grazie!'],T,'holiday',''),
