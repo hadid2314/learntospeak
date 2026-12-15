@@ -97,7 +97,7 @@ Sequencing by deadline at 14 December 2026: the school elective office and hards
 
 ## Ready-to-edit outreach emails
 
-Each email opens with the eligibility question, then the equipment question where the notes show it is uncertain. Fill in placeholders and confirm the contact address on the live page. Only RCP London (fundingandawards@rcp.ac.uk), RCS England education awards (educationawards@rcseng.ac.uk) and the Apothecaries (deputyclerk@apothecaries.org) had addresses in the research. All other addresses are marked [contact email from live page].
+Each email opens with the eligibility question, then the equipment question where the notes show it is uncertain. **Updated 15 Dec 2026:** emails now include a travel-and-placement paragraph (college and society awards) or a venture-costs paragraph (enterprise funders). See `Elective funding playbook.md` for the step-by-step plan, what to ask each funder for and what you offer them. Fill in placeholders and confirm the contact address on the live page. Only RCP London (fundingandawards@rcp.ac.uk), RCS England education awards (educationawards@rcseng.ac.uk) and the Apothecaries (deputyclerk@apothecaries.org) had addresses in the research. All other addresses are marked [contact email from live page].
 
 ### 1. RCGP / SAPC Elective Prize
 
@@ -109,6 +109,8 @@ Each email opens with the eligibility question, then the equipment question wher
 > Before I submit a proposal for the RCGP/SAPC Elective Prize, could you confirm two points? First, is a UK-based, non-clinical elective eligible if its academic element is educational innovation within primary care? Second, may the £500 prize be used for equipment and software (for example a microphone and video-editing licence) needed to produce the resource?
 >
 > I am a [Year] medical student at [Medical School]. My planned overseas elective at [destination] cannot go ahead because of conflict in the region, and FCDO advice now advises against travel. For [Elective dates] I plan instead to build a free, open-access UKMLA revision module on primary-care presentations, mapped to the GMC's September 2026 MLA content map. It will include single-best-answer questions, short videos, an Anki deck and CPSA station guides. [Supervisor], a GP and [role], has agreed to supervise, and every item will be signed off clinically. I will evaluate it with a matched pre/post knowledge test and usage data, and I would be glad to submit the ~500-word report and present the findings.
+>
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [GP Practice, Town] under [GP supervisor], where I will film consultation-style teaching, test questions with GP trainees and get each item reviewed in person. I would use the prize for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
 >
 > The case for the project is equity. Recent studies show finalists spend most of their preparation time on paid question banks. A free, GP-reviewed module helps students who cannot stack several subscriptions.
 >
@@ -144,6 +146,8 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > I am a [Year] student at [Medical School], and conflict has made my overseas elective impossible. For [Elective dates] I am building a free UKMLA module on clinical imaging, which was newly added to Domain 2 of the GMC's September 2026 content map. It comprises SBAs, short image-interpretation videos and an Anki deck, reviewed by [radiologist reviewer, role] and supervised by [Supervisor]. I will evaluate learning gain with a matched pre/post test and submit the required report.
 >
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [Radiology Department, Hospital, City] under [Consultant Radiologist], where I will learn image interpretation in the reporting room, record short image-review videos with consultants and have each item checked before release. I would use the bursary for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
+>
 > If the bursary is not suitable, I would value confirmation that the finished module could be entered for the Undergraduate Education Innovation and Excellence Award (Clinical Radiology), and whether the RCR would consider sharing it with student members.
 >
 > Kind regards,
@@ -159,6 +163,8 @@ Each email opens with the eligibility question, then the equipment question wher
 > Before applying for one of the RCPsych medical student bursaries, could you confirm whether a UK-based, non-clinical elective that produces a psychiatry education resource counts as an eligible "research project or elective in psychiatry"? Could you also tell me the bursary amount and deadline, and whether funds may be used for software or recording equipment? I am [a Student Associate / applying to become a Student Associate].
 >
 > I am a [Year] student at [Medical School], and my overseas elective has been cancelled because of conflict. During [Elective dates], supervised by [Supervisor] with clinical review by [psychiatrist reviewer], I will create a free, open-access psychiatry module mapped to the September 2026 MLA content map. It will include SBAs, short videos on presentations such as low mood, psychosis and risk assessment, CPSA mental-state-examination station guides and an Anki deck. I will evaluate it with a pre/post knowledge test and a survey.
+>
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [Psychiatry service, Trust, City] under [Consultant Psychiatrist], where I will see the presentations the module covers, record expert-led mental-state-examination teaching and get every item reviewed. I would use the bursary for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
 >
 > Besides helping finalists prepare, the module offers early, positive exposure to psychiatry, and I would be glad for the College to share it through its student channels.
 >
@@ -176,6 +182,8 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > I am a [Year] student at [Medical School]. Conflict has prevented my planned overseas elective. For [Elective dates], under [Supervisor] and reviewed by [pathologist reviewer], I will produce a free UKMLA pathology and laboratory-medicine module (interpreting blood results, histopathology basics, haematology) mapped to the September 2026 MLA content map, with a pre/post evaluation and a written report. A 2026 survey found only 20% of finalists felt confident interpreting investigations, which is the gap this module targets.
 >
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [Pathology Department, Hospital, City] under [Consultant Pathologist], where I will work alongside biomedical scientists and consultants, film lab and slide-review teaching, and have each item reviewed. I would use the award (meeting the £500 travel-and-subsistence requirement) for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
+>
 > Thank you for your advice.
 >
 > Kind regards,
@@ -191,6 +199,8 @@ Each email opens with the eligibility question, then the equipment question wher
 > Could you confirm whether an IME elective bursary can support a UK-based, non-clinical elective focused on medical ethics and law education? Is there a late or next application round (I understand a 2026 deadline has passed)? And may funds be used for software and equipment needed to produce the resource?
 >
 > I am a [Year] student at [Medical School], and my overseas elective has been cancelled because of conflict. During [Elective dates], supervised by [Supervisor] with review by [ethics/law educator], I will create a free module covering Domain 3 of the GMC's September 2026 MLA content map. This domain was reorganised into professional skills and professional values and behaviours, with new explicit items on barriers to accessing care, what matters to the patient, and bias. The module will include case-based SBAs, short scenario videos and CPSA communication-station guides, evaluated with a pre/post test.
+>
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [Clinical ethics committee / ethics and law teaching team, Institution, City] under [Ethics lead], where I will observe ethics consultation and teaching, and test the scenario videos with students. I would use the bursary for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
 >
 > Ethics and law are hard to drill with commercial question banks, and I hope the module adds something distinctive. I would be glad to share it and the evaluation with the IME.
 >
@@ -208,6 +218,8 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > I am a [Year] student at [Medical School]. Conflict has prevented my overseas elective. For [Elective dates], at [host department/university] under [Supervisor], I plan to build a free [specialty] module mapped to the September 2026 UKMLA content map, reviewed by [consultant reviewer], and to run a pre/post evaluation of learning gain, which gives the project a genuine research component. I would present the results at [Society meeting / ASME].
 >
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [Department, Hospital, City] under [Consultant], where I will carry out the content work and the pre/post evaluation on site. I would use the weekly bursary ([n] weeks × £220) for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
+>
 > I would be happy for the Society to share the finished module with student members and to acknowledge its support.
 >
 > Kind regards,
@@ -222,9 +234,11 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > Dear [Name],
 >
-> I am a [Year] medical student at [Medical School] and would like to know which Santander Universities strand at [University] could support a student-led digital education project. Specifically, is a project carried out as a UK-based, non-clinical elective eligible? May funds be used for equipment and software (a microphone, lighting and an editing licence, budget about £[441–818])?
+> I am a [Year] medical student at [Medical School] and would like to know which Santander Universities strand at [University] could support a student-led digital education project. Specifically, is a project carried out as a UK-based, non-clinical elective eligible? May funds be used for equipment and software (a microphone, lighting and an editing licence, about £[441–818]) and for studio hire and user-testing travel?
 >
 > Conflict means my overseas elective cannot go ahead. I am using the elective period, [Elective dates], to found a free UKMLA revision resource: QA-signed questions, short videos and flashcards mapped to the GMC's new content map. Research shows finalists depend on paid question banks costing £30–£70 or more each. A free, clinically reviewed alternative removes a cost barrier that falls hardest on widening-participation students. The plan includes user testing with [n] students, measurable outcomes and a sustainability route through adoption on the school's VLE and student-society maintenance.
+>
+> **Venture costs:** Alongside equipment, the build needs [2–4] days of studio filming at [studio / university media centre] (£[X]), simulated patients for CPSA station videos (£[X]) and user-testing sessions at [2–4] other medical schools (travel and one night's accommodation each, £[X]). The full itemised venture budget is £[Y]. I have declared every other funding source, and no cost will be claimed twice.
 >
 > I would be grateful to know the right scheme and timeline.
 >
@@ -244,6 +258,8 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > The kit budget is £[441–818], itemised, and goes mostly on owned assets rather than subscriptions.
 >
+> **Venture costs:** Alongside equipment, the build needs [2–4] days of studio filming at [studio / university media centre] (£[X]), simulated patients for CPSA station videos (£[X]) and user-testing sessions at [2–4] other medical schools (travel and one night's accommodation each, £[X]). The full itemised venture budget is £[Y]. I have declared every other funding source, and no cost will be claimed twice.
+>
 > Kind regards,
 > [Name], [Year], [Medical School]
 
@@ -258,6 +274,10 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > **The social problem:** every UK medical student must now pass the UKMLA to practise. Preparation relies on paid platforms, and students who cannot afford several subscriptions (widening-participation students, those working alongside study, international graduates preparing for UK practice) are disadvantaged. **My venture:** a free, clinically reviewed revision resource with questions, videos and flashcards, mapped to the GMC's new content map and built to accessibility standards (captions, alt text, contrast). **Impact measures:** users reached, learning gain on matched questions, and uptake among widening-participation students. My overseas elective was cancelled because of conflict, and I will use [Elective dates] for the founding build with [Supervisor]'s support.
 >
+> **Venture costs:** Alongside equipment, the build needs [2–4] days of studio filming at [studio / university media centre] (£[X]), simulated patients for CPSA station videos (£[X]) and user-testing sessions at [2–4] other medical schools (travel and one night's accommodation each, £[X]). The full itemised venture budget is £[Y]. I have declared every other funding source, and no cost will be claimed twice.
+>
+> Beyond the elective, I plan a 12-month development phase: extending the resource to all six content-map domains, paying clinical reviewers, hosting, and evaluating it across several medical schools (budget £[Z]).
+>
 > Thank you; I would welcome a conversation about fit.
 >
 > Kind regards,
@@ -270,7 +290,7 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > Dear [Electives Lead],
 >
-> Conflict at my planned elective destination(s), [destinations], means I cannot travel; FCDO advice now advises against travel. I would like to ask three things. (1) Would the school approve a UK-based, non-clinical medical-education elective for [Elective dates]? If clinical exposure is required, would a hybrid design be acceptable? (2) Are school elective bursaries, alumni funds or nominated awards (for example any Society of Apothecaries nomination) open to a UK-based elective, and may they fund equipment or software? (3) Can the hardship fund help with non-refundable costs from the cancelled elective, totalling £[amount], with evidence attached?
+> Conflict at my planned elective destination(s), [destinations], means I cannot travel; FCDO advice now advises against travel. I would like to ask three things. (1) Would the school approve a UK-based, non-clinical medical-education elective for [Elective dates]? If clinical exposure is required, would a hybrid design be acceptable? (2) Are school elective bursaries, alumni funds or nominated awards (for example any Society of Apothecaries nomination) open to a UK-based elective, and may they fund equipment or software? (3) Can the hardship fund help with non-refundable costs from the cancelled elective, totalling £[amount], with evidence attached? (4) Can school elective funds cover travel, accommodation and subsistence for [1–2]-week placements at [host departments] that form part of the redesigned elective (itemised budget attached)?
 >
 > The proposed elective builds a free UKMLA resource for our own cohort, mapped to the September 2026 content map, with SMART objectives linked to Outcomes for Graduates. [Supervisor] has agreed to supervise. It includes clinical sign-off per module, a risk assessment, a pre/post evaluation (I will check whether this needs ethics approval or counts as a service evaluation) and an end-of-elective report. On completion I would offer the package for the school VLE.
 >
@@ -289,6 +309,8 @@ Each email opens with the eligibility question, then the equipment question wher
 > I am an MDDUS student member and understand BMDST scholarships support electives abroad. Because conflict has made my planned overseas elective impossible, could you tell me whether the Trust would consider an application for a UK-based, non-clinical medical-education elective? If so, may funds be used for equipment and software rather than travel?
 >
 > During [Elective dates], supervised by [Supervisor], I am building a free UKMLA revision package. One module covers professionalism, consent, confidentiality, safe prescribing and raising concerns, all core to Domain 3 of the GMC's September 2026 MLA content map and to the medicolegal awareness MDDUS promotes. Every item will be clinically reviewed and evaluated with a pre/post test.
+>
+> **Travel and placement:** Because travel to my planned overseas elective is no longer safe (FCDO advice), I have restructured it as a UK-based project. It includes a [1–2]-week placement with [Host department, Hospital, City] under [Supervisor], where I will build and review the professionalism module with clinicians. I would use the scholarship for travel, accommodation and subsistence during that placement: [£X] of an itemised elective budget of [£Y], attached. I have declared all other funding I have applied for, and I will return or re-scope any funding that ends up exceeding my actual costs.
 >
 > If a scholarship is not possible, I would welcome MDDUS's view on whether its student team would review or share the professionalism module, with appropriate acknowledgement.
 >
@@ -320,7 +342,7 @@ Each email opens with the eligibility question, then the equipment question wher
 >
 > Dear Funding and Awards team,
 >
-> I understand the RCP medical student elective bursaries (closing 28 February 2027) are for overseas electives. Because conflict prevents my overseas elective, could the College consider an application for a UK-based, non-clinical medical-education elective, and could funds go on equipment or software? I am an RCP medical student member since [date]. The project is a free, consultant-reviewed UKMLA module on acute medicine presentations, evaluated with a pre/post test. If the answer is no, thank you for confirming so I can plan accordingly.
+> I understand the RCP medical student elective bursaries (closing 28 February 2027) are for overseas electives. Because conflict prevents my overseas elective, could the College consider an application for a UK-based, non-clinical medical-education elective, and could funds go on equipment or software? I am an RCP medical student member since [date]. The project is a free, consultant-reviewed UKMLA module on acute medicine presentations, evaluated with a pre/post test. It includes a [1–2]-week placement with [Acute Medicine Unit, Hospital, City], and the bursary would go on travel, accommodation and subsistence for that placement ([£X], budget attached). I have declared all other funding. If the answer is no, thank you for confirming so I can plan accordingly.
 >
 > Kind regards,
 > [Name], [Year], [Medical School]
