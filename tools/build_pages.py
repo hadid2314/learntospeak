@@ -37,12 +37,26 @@ AUD={
 }
 CSS=open('tools/page.css').read()
 def esc(s): return html.escape(s, quote=True)
+# Same head block as the hand-written pages: CSP, referrer policy, shared polish.css (loaded last).
+SECURITY_HEAD = (
+    "<!-- security-head -->\n"
+    "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; "
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com; "
+    "img-src 'self' data: blob: https:; "
+    "connect-src 'self' https://eilldlbssclhcooapxmt.supabase.co; "
+    "frame-src 'none'; object-src 'none'; base-uri 'self'; "
+    "form-action 'self' https://payhip.com\">\n"
+    "<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n"
+)
 def head(title, desc, canon, img, extra=''):
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+{SECURITY_HEAD}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
@@ -53,9 +67,10 @@ def head(title, desc, canon, img, extra=''):
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {extra}
+<link rel="stylesheet" href="/polish.css">
 </head>
 <body>
-<div class="strip"><div class="track">{"".join(f"<span{' aria-hidden=\"true\"' if i else ''}>Limited time only &#9733; Every book &pound;{PRICE}, was &pound;{FULL} &#9733; All 14 books for &pound;50 &#9733;</span>" for i in range(4))}</div></div>
+<div class="strip"><div class="track">{"".join(f"<span{' aria-hidden=\"true\"' if i else ''}>Limited time only, the price goes back up when it ends &#9733; Every book &pound;{PRICE}, was &pound;{FULL} &#9733; All 14 books for &pound;50 &#9733;</span>" for i in range(4))}</div></div>
 <header><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"><span></span><span></span><span></span></i>The Stack Method</a><a class="btn sm" href="/#books">All 14 books</a></div></header>
 '''
 FOOT=f'''<footer><div class="wrap"><span>The Stack Method &middot; PDF language books</span><span class="links"><a href="/">Home</a><a href="/quiz/">Which language? Quiz</a><a rel="noopener" href="https://www.instagram.com/learntospeak.courses/">Instagram</a><a href="/partners/">Earn &pound;4 a book</a><a href="/terms.html">Terms and privacy</a></span><span>&copy; 2026 The Stack Method</span></div></footer>
@@ -86,7 +101,7 @@ def page(r):
 <div class="pill">in 1,000 words</div>
 <p class="lead">One chapter a night. About 30 minutes. About 12 new words, and you use them to speak that same night.</p>
 <div class="price">&pound;{PRICE} <s>&pound;{FULL}</s> <em>Limited time</em></div>
-<div class="go"><a class="btn" rel="noopener" href="{buyurl}">Buy the {esc(lang)} book</a>{freebtn}</div>
+<div class="go"><a class="btn" rel="noopener" href="{buyurl}">Grab the {esc(lang)} book now</a>{freebtn}</div>
 <p class="small">PDF, yours as soon as you pay. Checkout by Payhip. Want it free? <a href="/#challenge">Join the 14-day challenge</a> from the main shop.</p>
 </div>
 <div class="cover"><img src="/img/{slug}.jpg" width="640" height="903" alt="Cover of Speak {esc(name)} in 1,000 Words"><div class="bubbles" aria-hidden="true">{bubbles}</div></div>
@@ -100,7 +115,7 @@ def page(r):
 <li><b>Four exercises a chapter</b><span>Recall, fill the gap, throwback and build your own, then say it all out loud.</span></li>
 <li><b>A PDF for any device</b><span>Read it on your phone, tablet or laptop, or print it.</span></li>
 </ul>
-<div class="go">{f'<a class="btn" rel="noopener" href="{buyurl}">Buy it for &pound;{PRICE}</a>'}{freebtn}</div></div></section>
+<div class="go">{f'<a class="btn" rel="noopener" href="{buyurl}">Grab it for &pound;{PRICE} now</a>'}{freebtn}</div></div></section>
 {packhtml}
 <section class="band faq"><div class="wrap"><h2>Questions</h2>
 <details><summary>Do I need to know any {esc(lang)} already?</summary><p>No. The book starts from zero. If you already understand some {esc(lang)}, the first nights go quickly and you get to the useful bits sooner.</p></details>

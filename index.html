@@ -2,21 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- security-head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://eilldlbssclhcooapxmt.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://payhip.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Stack Method | Speak a new language in 1,000 words</title>
 <meta name="description" content="Language books that get you speaking. £10 a book, PDF, instant download. One chapter a night, about 30 minutes, about 12 new words. Spanish, French, German, Italian, Turkish, Urdu, Hindi, Punjabi, Arabic, Persian and Mandarin.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="The Stack Method">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="The Stack Method | Speak a new language in 1,000 words">
 <meta property="og:description" content="£10 a book. PDF, instant download. One chapter a night, about 30 minutes, about 12 new words.">
 <meta property="og:url" content="https://learntospeak.courses/">
-<meta property="og:image" content="https://learntospeak.courses/img/spanish.jpg">
+<meta property="og:image" content="https://learntospeak.courses/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Stack Method: language books that get you speaking in 1,000 words, with covers for Spanish, French, German, Urdu, Italian and Hindi">
 <meta name="p:domain_verify" content="7ecbd0e9359b45a2b258f6e099fb3dfc">
 <meta name="theme-color" content="#F4994B">
 <link rel="canonical" href="https://learntospeak.courses/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Stack Method | Speak a new language in 1,000 words">
 <meta name="twitter:description" content="£10 a book. PDF, instant download. One chapter a night, about 30 minutes, about 12 new words.">
-<meta name="twitter:image" content="https://learntospeak.courses/img/spanish.jpg">
+<meta name="twitter:image" content="https://learntospeak.courses/og.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"The Stack Method language books","itemListElement":[
 {"@type":"ListItem","position":1,"item":{"@type":["Product","Book"],"name":"Learn to Speak Spanish in 1,000 Words","inLanguage":"en","bookFormat":"https://schema.org/EBook","image":"https://learntospeak.courses/img/spanish.jpg","publisher":{"@type":"Organization","name":"The Stack Method"},"description":"PDF language book, 82 chapters, about 1,000 everyday words. £10 for a limited time, instant download.","brand":{"@type":"Brand","name":"The Stack Method"},"offers":{"@type":"Offer","price":"10","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://payhip.com/b/mY0Jy"}}},
@@ -274,7 +283,7 @@ details p{margin-bottom:22px}
 
 /* before-checkout pop-up */
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(21,15,58,.72)}
-.modal .card{width:100%;max-width:540px;max-height:calc(100vh - 32px);overflow:auto;padding:clamp(22px,4vw,34px);background:var(--paper);box-shadow:10px 10px 0 var(--coral)}
+.modal .card{width:100%;max-width:540px;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow:auto;padding:clamp(22px,4vw,34px);background:var(--paper);box-shadow:10px 10px 0 var(--coral)}
 .modal h3{font-size:clamp(1.5rem,3.6vw,2rem);margin-bottom:12px}
 .modal p{font-weight:600}
 .tick{display:flex;gap:14px;align-items:flex-start;margin:18px 0;padding:16px 18px;border:var(--line);border-radius:16px;background:var(--yellow);cursor:pointer;font-weight:800}
@@ -333,6 +342,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   .strip.roll .track span[aria-hidden]{display:none}
 }
 </style>
+<link rel="stylesheet" href="/polish.css">
 </head>
 <body>
 
@@ -365,7 +375,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         <p class="priceline" id="heroPrice">&pound;10 a book &middot; PDF &middot; instant download</p>
         <p class="freeline" data-chal><span>Or finish 14 nights in 14 days and we refund you in full. <a href="#challenge" data-t="cta:challenge">How it works</a></span></p>
         <div class="go">
-          <a class="btn" data-t="cta:hero" href="#books">Choose your language</a>
+          <a class="btn" data-t="cta:hero" href="#books">Pick your language today</a>
           <a class="plain" data-t="cta:method" href="#method">How the method works</a>
           <a class="plain" data-t="cta:sample" data-sample hidden rel="noopener" href="#">Read a free chapter</a>
         </div>
@@ -517,7 +527,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>82 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:spanish" data-buy="spanish" data-name="the Spanish book" href="https://payhip.com/b/mY0Jy">Buy the Spanish book</a>
+          <a class="btn" rel="noopener" data-t="buy:spanish" data-buy="spanish" data-name="the Spanish book" href="https://payhip.com/b/mY0Jy">Grab the Spanish book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:spanish" href="https://payhip.com/b/uyzhQ">Read chapter 1 free</a> &middot; <a class="plain" href="/spanish/">More about this book</a></p>
         </article>
         <article class="book">
@@ -526,7 +536,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>82 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:french" data-buy="french" data-name="the French book" href="https://payhip.com/b/7aVQh">Buy the French book</a>
+          <a class="btn" rel="noopener" data-t="buy:french" data-buy="french" data-name="the French book" href="https://payhip.com/b/7aVQh">Grab the French book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:french" href="https://payhip.com/b/NSr8t">Read chapter 1 free</a> &middot; <a class="plain" href="/french/">More about this book</a></p>
         </article>
         <article class="book">
@@ -535,7 +545,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>82 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:german" data-buy="german" data-name="the German book" href="https://payhip.com/b/sbxgM">Buy the German book</a>
+          <a class="btn" rel="noopener" data-t="buy:german" data-buy="german" data-name="the German book" href="https://payhip.com/b/sbxgM">Grab the German book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:german" href="https://payhip.com/b/Choa1">Read chapter 1 free</a> &middot; <a class="plain" href="/german/">More about this book</a></p>
         </article>
         <article class="book">
@@ -544,7 +554,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:italian" data-buy="italian" data-name="the Italian book" href="https://payhip.com/b/Qd43A">Buy the Italian book</a>
+          <a class="btn" rel="noopener" data-t="buy:italian" data-buy="italian" data-name="the Italian book" href="https://payhip.com/b/Qd43A">Grab the Italian book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:italian" href="https://payhip.com/b/Htov9">Read chapter 1 free</a> &middot; <a class="plain" href="/italian/">More about this book</a></p>
         </article>
         <article class="book">
@@ -553,7 +563,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:turkish" data-buy="turkish" data-name="the Turkish book" href="https://payhip.com/b/JDFar">Buy the Turkish book</a>
+          <a class="btn" rel="noopener" data-t="buy:turkish" data-buy="turkish" data-name="the Turkish book" href="https://payhip.com/b/JDFar">Grab the Turkish book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:turkish" href="https://payhip.com/b/wia4S">Read chapter 1 free</a> &middot; <a class="plain" href="/turkish/">More about this book</a></p>
         </article>
         <article class="book">
@@ -562,7 +572,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>79 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:urdu" data-buy="urdu" data-name="the Urdu book" href="https://payhip.com/b/oi4pe">Buy the Urdu book</a>
+          <a class="btn" rel="noopener" data-t="buy:urdu" data-buy="urdu" data-name="the Urdu book" href="https://payhip.com/b/oi4pe">Grab the Urdu book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:urdu" href="https://payhip.com/b/Mz49P">Read chapter 1 free</a> &middot; <a class="plain" href="/urdu/">More about this book</a></p>
         </article>
         <article class="book">
@@ -571,7 +581,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:hindi" data-buy="hindi" data-name="the Hindi book" href="https://payhip.com/b/9K5cw">Buy the Hindi book</a>
+          <a class="btn" rel="noopener" data-t="buy:hindi" data-buy="hindi" data-name="the Hindi book" href="https://payhip.com/b/9K5cw">Grab the Hindi book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:hindi" href="https://payhip.com/b/Z0uWa">Read chapter 1 free</a> &middot; <a class="plain" href="/hindi/">More about this book</a></p>
         </article>
         <article class="book">
@@ -580,7 +590,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:punjabi-shahmukhi" data-buy="punjabi-shahmukhi" data-name="the Punjabi (Shahmukhi) book" href="https://payhip.com/b/ai9hk">Buy the Punjabi book</a>
+          <a class="btn" rel="noopener" data-t="buy:punjabi-shahmukhi" data-buy="punjabi-shahmukhi" data-name="the Punjabi (Shahmukhi) book" href="https://payhip.com/b/ai9hk">Grab the Punjabi book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:punjabi-shahmukhi" href="https://payhip.com/b/29ojN">Read chapter 1 free</a> &middot; <a class="plain" href="/punjabi-shahmukhi/">More about this book</a></p>
         </article>
         <article class="book">
@@ -589,7 +599,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:punjabi-gurmukhi" data-buy="punjabi-gurmukhi" data-name="the Punjabi (Gurmukhi) book" href="https://payhip.com/b/UZDGW">Buy the Punjabi book</a>
+          <a class="btn" rel="noopener" data-t="buy:punjabi-gurmukhi" data-buy="punjabi-gurmukhi" data-name="the Punjabi (Gurmukhi) book" href="https://payhip.com/b/UZDGW">Grab the Punjabi book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:punjabi-gurmukhi" href="https://payhip.com/b/0KN7S">Read chapter 1 free</a> &middot; <a class="plain" href="/punjabi-gurmukhi/">More about this book</a></p>
         </article>
         <article class="book">
@@ -598,7 +608,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>83 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:arabic-egyptian" data-buy="arabic-egyptian" data-name="the Arabic (Egyptian) book" href="https://payhip.com/b/EsUxo">Buy the Arabic book</a>
+          <a class="btn" rel="noopener" data-t="buy:arabic-egyptian" data-buy="arabic-egyptian" data-name="the Arabic (Egyptian) book" href="https://payhip.com/b/EsUxo">Grab the Arabic book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:arabic-egyptian" href="https://payhip.com/b/cNhGD">Read chapter 1 free</a> &middot; <a class="plain" href="/arabic-egyptian/">More about this book</a></p>
         </article>
         <article class="book">
@@ -607,7 +617,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>83 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:arabic-saudi" data-buy="arabic-saudi" data-name="the Arabic (Saudi) book" href="https://payhip.com/b/VCUcG">Buy the Arabic book</a>
+          <a class="btn" rel="noopener" data-t="buy:arabic-saudi" data-buy="arabic-saudi" data-name="the Arabic (Saudi) book" href="https://payhip.com/b/VCUcG">Grab the Arabic book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:arabic-saudi" href="https://payhip.com/b/Sk8m2">Read chapter 1 free</a> &middot; <a class="plain" href="/arabic-saudi/">More about this book</a></p>
         </article>
         <article class="book">
@@ -616,7 +626,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:arabic-levantine" data-buy="arabic-levantine" data-name="the Arabic (Levantine) book" href="https://payhip.com/b/ZzJ9l">Buy the Arabic book</a>
+          <a class="btn" rel="noopener" data-t="buy:arabic-levantine" data-buy="arabic-levantine" data-name="the Arabic (Levantine) book" href="https://payhip.com/b/ZzJ9l">Grab the Arabic book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:arabic-levantine" href="https://payhip.com/b/gnvoZ">Read chapter 1 free</a> &middot; <a class="plain" href="/arabic-levantine/">More about this book</a></p>
         </article>
         <article class="book">
@@ -625,7 +635,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:persian" data-buy="persian" data-name="the Persian book" href="https://payhip.com/b/Ybo2h">Buy the Persian book</a>
+          <a class="btn" rel="noopener" data-t="buy:persian" data-buy="persian" data-name="the Persian book" href="https://payhip.com/b/Ybo2h">Grab the Persian book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:persian" href="https://payhip.com/b/UtPWE">Read chapter 1 free</a> &middot; <a class="plain" href="/persian/">More about this book</a></p>
         </article>
         <article class="book">
@@ -634,7 +644,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
           <p>80 chapters, one a night</p>
           <div class="price">&pound;10 <s>&pound;35</s> <em>Limited time</em></div>
           <p class="freeline" data-chal>Free if you finish the 14-day challenge</p>
-          <a class="btn" rel="noopener" data-t="buy:mandarin" data-buy="mandarin" data-name="the Mandarin book" href="https://payhip.com/b/wYV1K">Buy the Mandarin book</a>
+          <a class="btn" rel="noopener" data-t="buy:mandarin" data-buy="mandarin" data-name="the Mandarin book" href="https://payhip.com/b/wYV1K">Grab the Mandarin book now</a>
           <p class="more"><a class="plain" rel="noopener" data-t="free:mandarin" href="https://payhip.com/b/k0SAc">Read chapter 1 free</a> &middot; <a class="plain" href="/mandarin/">More about this book</a></p>
         </article>
       </div>
@@ -646,7 +656,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         </div>
         <div>
           <div class="price" id="bundlePrice">&pound;50 <s>&pound;140</s> <em>Limited time</em></div>
-          <div id="bundleBtn"><p class="freeline" data-chal style="margin:0 0 14px">Free if you finish the 14-day challenge</p><a class="btn" rel="noopener" data-t="buy:bundle" data-buy="bundle" data-name="all 14 books" href="https://payhip.com/b/80nIG">Buy all 14</a></div>
+          <div id="bundleBtn"><p class="freeline" data-chal style="margin:0 0 14px">Free if you finish the 14-day challenge</p><a class="btn" rel="noopener" data-t="buy:bundle" data-buy="bundle" data-name="all 14 books" href="https://payhip.com/b/80nIG">Grab all 14 now</a></div>
         </div>
       </div>
 
@@ -706,7 +716,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     <div class="wrap">
       <h2>Night 1 can be tonight</h2>
       <p class="lead">About 30 minutes, about 12 words, and you finish by saying them out loud.</p>
-      <p style="margin:26px 0 0"><a class="btn" data-t="cta:final" href="#books">Choose your language</a></p>
+      <p style="margin:26px 0 0"><a class="btn" data-t="cta:final" href="#books">Pick your language today</a></p>
     </div>
   </section>
 </main>
@@ -726,7 +736,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   </div>
 </footer>
 
-<div class="stick" id="stick"><a class="btn" href="#books">Choose your language</a></div>
+<div class="stick" id="stick"><a class="btn" href="#books">Pick your language today</a></div>
 
 <div class="modal" id="join" hidden role="dialog" aria-modal="true" aria-labelledby="joinTitle">
   <form class="card" id="joinForm" novalidate>
@@ -792,7 +802,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     return gbp(now)+' <s>'+gbp(full)+'</s> <em>'+esc(OFFER_BADGE)+'</em>';
   }
   function offerStrip(){
-    var parts=['Limited time only','Every book now '+gbp(OFFER_PRICE)+', was '+gbp(FULL),'All '+BOOKS.length+' books for '+gbp(OFFER_BUNDLE)+', worth '+gbp(OFFER_PRICE*BOOKS.length),BOOKS.length+' languages'];
+    var parts=['Limited time only, the price goes back up when it ends','Every book now '+gbp(OFFER_PRICE)+', was '+gbp(FULL),'All '+BOOKS.length+' books for '+gbp(OFFER_BUNDLE)+', worth '+gbp(OFFER_PRICE*BOOKS.length),BOOKS.length+' languages'];
     var line=parts.map(function(p){return '<span>'+esc(p)+' &#9733;</span>'}).join('');
     var copy=parts.map(function(p){return '<span aria-hidden="true">'+esc(p)+' &#9733;</span>'}).join('');
     var s=$('#strip'); s.className='strip roll'; s.setAttribute('aria-label',parts.join('. ')+'.');
@@ -838,12 +848,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
         '<p>'+b.chapters+' chapters, one a night</p>'+
         '<div class="price">'+(OFFER?offerHTML(OFFER_PRICE,FULL):priceHTML(FULL,DISCOUNT))+'</div>'+
         codeHTML(DISCOUNT)+freeHTML()+
-        buyHTML(b.link,'Buy the '+b.name.replace(/ \(.+\)/,'')+' book',b.img,'the '+b.name+' book')+
+        buyHTML(b.link,'Grab the '+b.name.replace(/ \(.+\)/,'')+' book now',b.img,'the '+b.name+' book')+
         '<p class="more">'+(b.free?'<a class="plain" rel="noopener" data-t="free:'+b.img+'" href="'+esc(b.free)+'">Read chapter 1 free</a> &middot; ':'')+'<a class="plain" href="/'+b.img+'/">More about this book</a></p>'+
       '</article>';
     }).join('');
     $('#bundlePrice').innerHTML = OFFER?offerHTML(OFFER_BUNDLE,OFFER_PRICE*BOOKS.length):priceHTML(BUNDLE_FULL,BUNDLE_DISCOUNT);
-    $('#bundleBtn').innerHTML = codeHTML(BUNDLE_DISCOUNT)+(CHALLENGE?'<p class="freeline" data-chal style="margin:0 0 14px">Free if you finish the 14-day challenge</p>':'')+buyHTML(BUNDLE_LINK,'Buy all '+BOOKS.length,'bundle','all '+BOOKS.length+' books');
+    $('#bundleBtn').innerHTML = codeHTML(BUNDLE_DISCOUNT)+(CHALLENGE?'<p class="freeline" data-chal style="margin:0 0 14px">Free if you finish the 14-day challenge</p>':'')+buyHTML(BUNDLE_LINK,'Grab all '+BOOKS.length+' now','bundle','all '+BOOKS.length+' books');
     $('#sixFull').textContent = gbp((OFFER?OFFER_PRICE:FULL)*BOOKS.length);
     [].forEach.call(document.querySelectorAll('[data-chal]'),function(el){el.hidden=!CHALLENGE});
   }
